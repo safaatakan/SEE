@@ -138,6 +138,14 @@ namespace SEE.Game.GameModes
                 return entries;
             }
 
+            // TODO: Remove this demo entry once the real player size can be detected.
+            PlayerScale other = demoScale == PlayerScale.Big ? PlayerScale.Small : PlayerScale.Big;
+            entries.Add(new MenuEntry(SelectAction: () => demoScale = other,
+                                      Title: $"Demo: pretend to be a {other.ToString().ToLower()} player",
+                                      Description: $"Only for testing: shows the game modes for a {other.ToString().ToLower()} player. "
+                                                   + "Open the menu again afterwards.",
+                                      EntryColor: Color.blue));
+
             foreach (IGameMode mode in GameModeManager.AvailableFor(CurrentScale()))
             {
                 entries.Add(new MenuEntry(SelectAction: () => GameModeManager.Start(mode),
@@ -164,7 +172,13 @@ namespace SEE.Game.GameModes
         /// <returns>The current player size.</returns>
         private static PlayerScale CurrentScale()
         {
-            return PlayerScale.Big;
+            return demoScale;
         }
+
+        /// <summary>
+        /// The player size used until the real size can be detected.
+        /// Can be switched in the menu for demonstration purposes.
+        /// </summary>
+        private static PlayerScale demoScale = PlayerScale.Big;
     }
 }

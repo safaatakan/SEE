@@ -104,6 +104,11 @@ namespace SEE.Game.GameModes
                 Current = null;
                 return;
             }
+            if (Current != mode)
+            {
+                // The mode finished already while starting (e.g., nothing to play).
+                return;
+            }
             ModeStarted?.Invoke(mode);
         }
 
